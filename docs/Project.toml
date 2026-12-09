@@ -1,0 +1,11 @@
+[deps]
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+ProbLog = "5fac91e5-9778-45ea-b573-a44dd5dbdb09"
+
+[sources]
+ProbLog = {path = ".."}
+
+[compat]
+Documenter = "1"
+ProbLog = "0.1"
+julia = "1.13"

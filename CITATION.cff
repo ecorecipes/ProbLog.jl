@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: >-
+  If you use ProbLog.jl in research or software, please cite it using
+  the metadata below.
+title: "ProbLog.jl: Pure-Julia exact probabilistic logic programming with stratified ROBDD weighted model counting, annotated disjunctions, and causal do-interventions"
+type: software
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/ecorecipes/ProbLog.jl"
+url: "https://ecorecipes.github.io/ProbLog.jl/"
+authors:
+  - family-names: Frost
+    given-names: Simon
+    email: sdwfrost@gmail.com
+abstract: >-
+  A pure-Julia, MIT-licensed, zero-external-dependency Julia 1.13 package for
+  exact probabilistic logic programming (ProbLog). Implements exact Rational{BigInt}
+  and Float64 weighted model counting over canonical Reduced Ordered Binary Decision
+  Diagrams (ROBDDs), strict Tarjan SCC stratification with negation-as-failure,
+  range-restriction safety validation, exact switch-variable compilation of annotated
+  disjunctions, observational evidence conditioning with ImpossibleEvidenceError
+  checking, true causal do-interventions separating interventional and observational
+  queries, conditional query grounding over the full Herbrand base, and an optional
+  DecisionAnalysis.jl weak-dependency extension for exact ecological decision
+  problems, EVPI, EVSI, and chance guardrails.
+keywords:
+  - ProbLog
+  - probabilistic logic programming
+  - binary decision diagrams
+  - weighted model counting
+  - annotated disjunctions
+  - causal inference
+  - ecological modelling
+  - Julia
