@@ -32,12 +32,22 @@ Reduced Ordered Binary Decision Diagrams (ROBDDs) and exact weighted model count
   `problog_decision_problem` builds exact finite-state `DecisionProblem` objects directly
   from ProbLog programs for `decide`, `evpi`, `evsi`, and chance guardrails.
 
+## Installation
+
+`ProbLog.jl` requires Julia 1.13 or later. Install via [EcorecipesRegistry](https://github.com/ecorecipes/EcorecipesRegistry):
+
+```julia
+using Pkg
+Pkg.Registry.add(url="https://github.com/ecorecipes/EcorecipesRegistry.git")
+Pkg.add("ProbLog")
+```
+
 ## Quick Start
 
 ```julia
 using ProbLog
 
-prog = parse_problog(\"\"\"
+prog = parse_problog("""
     0.3::orca_predation.
     0.85::otters_present :- \\+orca_predation.
     0.20::otters_present :- orca_predation.
@@ -45,7 +55,7 @@ prog = parse_problog(\"\"\"
     0.15::kelp_healthy :- \\+otters_present.
     query(orca_predation).
     query(kelp_healthy).
-\"\"\")
+""")
 
 # Exact rational baseline probabilities
 base = infer(prog; exact = true)
