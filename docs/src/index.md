@@ -14,6 +14,15 @@ Every probability literal is stored internally as an exact `Rational{BigInt}`, e
 both fast floating-point inference and arbitrary-precision exact rational inference
 (`infer(prog; exact = true)`).
 
+### When to Choose ProbLog vs. a Bayesian Network
+
+Unlike a fixed-structure Bayesian network (`BayesianNetworks.jl`), a ProbLog program
+expresses probabilistic reasoning over **relational rules and recursive graphs** (e.g.,
+multi-hop dispersal, food-web cascades, or multi-site biosecurity pathways whose topology
+varies by site) and computes exact query probabilities via ROBDD weighted model counting.
+Use `BayesianNetworks.jl` when you have a fixed DAG of random variables with tabular CPTs
+or need structure/parameter learning from tabular data.
+
 ## Guarantees
 
 1. **Strict stratification**: [`stratify_program`](@ref) runs Tarjan's strongly connected

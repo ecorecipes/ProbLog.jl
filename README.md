@@ -4,6 +4,25 @@ Pure-Julia, MIT-licensed, zero-external-dependency probabilistic logic programmi
 ([ProbLog](https://dtai.cs.kuleuven.be/problog/)) for Julia 1.13, built on canonical
 Reduced Ordered Binary Decision Diagrams (ROBDDs) and exact weighted model counting.
 
+## Why Probabilistic Logic Programming in Ecology?
+
+Probabilistic logic programming combines **relational rules** (first-order Horn clauses,
+negation-as-failure, and recursion) with **independent probabilistic facts** (Sato's
+distribution semantics). Choose `ProbLog.jl` over a fixed-structure Bayesian network
+(`BayesianNetworks.jl`) when your ecological system involves:
+
+- **Variable-size relational graphs** (e.g., food-web cascades, patch colonization/spread
+  networks, or pest-host pathways where the number of nodes and edges varies across sites
+  rather than fitting a fixed tabular CPT);
+- **Recursive reachability and transitive closure** (e.g., *"can invasive species $X$ reach
+  watershed $W$ along any chain of connected stepping-stone habitats?"*); or
+- **Exact symbolic probability bounds** via ROBDDs and `Rational{BigInt}` arithmetic
+  without Monte Carlo sampling noise.
+
+When your domain has a fixed DAG of continuous/discrete random variables with tabular
+CPTs or requires data-driven structure learning, prefer `BayesianNetworks.jl` and
+`BayesianNetworkLearning.jl`.
+
 ## Key Features
 
 - **Zero external hard dependencies**: `[deps]` uses Julia `Base` only; optional
